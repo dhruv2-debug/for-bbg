@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Lalli 💜</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    text-align: center;
+    background: linear-gradient(45deg, #ff69b4, #8a2be2);
+    color: white;
+    overflow-x: hidden;
+}
+
+h1 {
+    margin-top: 80px;
+    font-size: 40px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px pink; }
+    to { text-shadow: 0 0 25px purple; }
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    color: purple;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: pink;
+    color: white;
+    transform: scale(1.1);
+}
+
+.hidden {
+    display: none;
+}
+
+.section {
+    margin-top: 60px;
+    padding: 20px;
+}
+
+.card {
+    background: rgba(255,255,255,0.2);
+    padding: 20px;
+    border-radius: 20px;
+    margin: 20px auto;
+    width: 80%;
+    max-width: 500px;
+}
+
+footer {
+    margin-top: 100px;
+    font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Hey Lalli 💜</h1>
+<p>Welcome to something special built only for you…</p>
+
+<button onclick="startGame()">Start 💫</button>
+
+<div id="game" class="hidden">
+
+<div class="section">
+    <div class="card">
+        <h2>Mini Game 🎮</h2>
+        <p>What jersey number does Virat Kohli wear? 😉</p>
+        <button onclick="checkAnswer(18)">18</button>
+        <button onclick="checkAnswer(7)">7</button>
+    </div>
+</div>
+
+<div id="next1" class="hidden section">
+    <div class="card">
+        <h2>Correct 😌</h2>
+        <p>Because 18 is legendary… just like you.</p>
+        <p>You were born on April 12, 2005 💜</p>
+        <p>And today I celebrate 18 reasons why you're amazing.</p>
+        <button onclick="showReasons()">See 18 Reasons 💕</button>
+    </div>
+</div>
+
+<div id="reasons" class="hidden section">
+    <div class="card">
+        <h2>18 Reasons Why Lalli is Special 💜</h2>
+        <p id="reasonText"></p>
+        <button onclick="nextReason()">Next 💫</button>
+    </div>
+</div>
+
+<div id="final" class="hidden section">
+    <div class="card">
+        <h2>Lalli 💜</h2>
+        <p>
+        No matter what happens…<br><br>
+        Stayy calm baby girl 💕<br><br>
+        Every thingss gonna be okay 💜
+        </p>
+        <button onclick="redirectSpotify()">Click This 🎵</button>
+    </div>
+</div>
+
+</div>
+
+<script>
+
+let reasons = [
+"You smile like purple sunsets 💜",
+"You love Kohli’s 18 — legendary taste 😌",
+"You make ordinary days magical",
+"You were born on 12 April — destiny number 12+6=18 😉",
+"You glow in pink and purple vibes",
+"You care deeply",
+"You’re strong even when silent",
+"You deserve happiness",
+"You are chaos and calm at once",
+"You’re my favorite notification",
+"You make me proud",
+"You inspire me",
+"You laugh like music",
+"You shine without trying",
+"You matter more than you think",
+"You’re beautiful inside and out",
+"You’re my lucky number 18",
+"And simply… you’re Lalli 💜"
+];
+
+let index = 0;
+
+function startGame() {
+    document.querySelector("button").style.display = "none";
+    document.getElementById("game").classList.remove("hidden");
+}
+
+function checkAnswer(answer) {
+    if(answer === 18) {
+        document.getElementById("next1").classList.remove("hidden");
+    } else {
+        alert("Wrong answer baby 😌 Try again… Think Kohli 💜");
+    }
+}
+
+function showReasons() {
+    document.getElementById("reasons").classList.remove("hidden");
+    document.getElementById("reasonText").innerText = reasons[index];
+}
+
+function nextReason() {
+    index++;
+    if(index < reasons.length) {
+        document.getElementById("reasonText").innerText = reasons[index];
+    } else {
+        document.getElementById("final").classList.remove("hidden");
+    }
+}
+
+function redirectSpotify() {
+    window.location.href = "https://open.spotify.com/track/34PLo4Gi3fiMrGvZQuWEtC";
+}
+
+</script>
+
+</body>
+</html>
